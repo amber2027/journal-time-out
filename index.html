@@ -1,2 +1,1202 @@
-# journal-time-out
-my own jurnal
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Journal Time Out 🌿</title>
+
+<style>
+:root {
+  --sage: #e3eee2;
+  --sage-dark: #58735c;
+  --pink: #f5e3e9;
+  --pink-dark: #98677a;
+  --lavender: #eae5f5;
+  --lavender-dark: #71618f;
+  --cream: #f7efdf;
+  --ink: #41483f;
+  --white: #ffffff;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 18px;
+  font-family: Arial, sans-serif;
+  background: #f5f3ed;
+  color: var(--ink);
+}
+
+button { font-family: inherit; }
+
+header {
+  max-width: 900px;
+  margin: 0 auto 20px;
+  padding: 28px 18px;
+  text-align: center;
+  border-radius: 22px;
+  background: linear-gradient(120deg, #e3eee2, #f5e3e9, #eae5f5);
+}
+
+header h1 {
+  color: #58735c;
+  margin: 0 0 8px;
+  font-size: 30px;
+}
+
+header p { margin: 5px 0; }
+
+.date-line {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 8px 14px;
+  background: rgba(255,255,255,.65);
+  border-radius: 20px;
+  font-size: 13px;
+}
+
+main {
+  max-width: 900px;
+  margin: auto;
+}
+
+.page { display: none; }
+.page.active { display: block; }
+
+.welcome {
+  background: white;
+  border-radius: 20px;
+  padding: 22px;
+  margin-bottom: 18px;
+}
+
+.welcome h2 { margin-top: 0; color: var(--sage-dark); }
+
+.subtitle {
+  color: #777;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.dashboard-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.stat-card {
+  padding: 16px;
+  border-radius: 16px;
+  min-height: 95px;
+}
+
+.stat-card strong {
+  display: block;
+  font-size: 23px;
+  margin-top: 8px;
+}
+
+.stat-card span { font-size: 13px; }
+
+.sage-card { background: var(--sage); }
+.pink-card { background: var(--pink); }
+.lavender-card { background: var(--lavender); }
+.cream-card { background: var(--cream); }
+
+.section-heading {
+  color: var(--sage-dark);
+  margin: 22px 0 12px;
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px;
+}
+
+.tile {
+  min-height: 130px;
+  border: none;
+  border-radius: 18px;
+  padding: 17px 10px;
+  font-size: 15px;
+  font-weight: bold;
+  color: var(--ink);
+  cursor: pointer;
+  transition: transform .15s;
+}
+
+.tile:hover { transform: translateY(-3px); }
+
+.tile span {
+  display: block;
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+
+.tile small {
+  display: block;
+  font-size: 11px;
+  font-weight: normal;
+  margin-top: 7px;
+}
+
+.tile-sage { background: var(--sage); }
+.tile-pink { background: var(--pink); }
+.tile-lavender { background: var(--lavender); }
+.tile-cream { background: var(--cream); }
+.tile-blue { background: #e2edf0; }
+.tile-peach { background: #f5e7dd; }
+
+.page {
+  background: white;
+  padding: 20px;
+  border-radius: 20px;
+  margin: 15px auto;
+}
+
+.page h2 { color: var(--sage-dark); }
+
+.page-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.back, .action, .danger {
+  border: none;
+  border-radius: 10px;
+  padding: 11px 15px;
+  cursor: pointer;
+  margin: 5px 3px;
+  font-size: 14px;
+}
+
+.back {
+  background: #e9eee5;
+  color: #526953;
+}
+
+.action {
+  background: #dcebdc;
+  color: #405e45;
+}
+
+.danger {
+  background: #f4dfe3;
+  color: #8b4f5b;
+}
+
+input, select, textarea {
+  display: block;
+  width: 100%;
+  padding: 11px;
+  margin: 7px 0 15px;
+  border: 1px solid #d9dfd5;
+  border-radius: 9px;
+  font: inherit;
+  background: #fff;
+  color: var(--ink);
+}
+
+input[type="checkbox"] {
+  width: auto;
+  margin: 5px auto;
+}
+
+textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+label {
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.card, .month-card {
+  background: #f7f8f4;
+  padding: 15px;
+  border-radius: 13px;
+  margin: 12px 0;
+}
+
+.empty {
+  color: #888;
+  font-style: italic;
+}
+
+.small {
+  font-size: 13px;
+  color: #777;
+}
+
+.stat {
+  display: inline-block;
+  padding: 12px;
+  background: var(--sage);
+  border-radius: 10px;
+  margin: 5px;
+}
+
+.habit-month {
+  margin: 15px 0;
+  padding: 12px;
+  background: #f7f8f4;
+  border-radius: 12px;
+}
+
+.habit-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.habit-day {
+  text-align: center;
+  font-size: 12px;
+  background: #e9efe7;
+  border-radius: 7px;
+  padding: 5px 1px;
+}
+
+.habit-day input { margin: 3px auto; }
+
+.quick-note {
+  padding: 15px;
+  border-radius: 14px;
+  background: #f4edf6;
+  margin-top: 18px;
+  font-size: 14px;
+}
+
+footer {
+  text-align: center;
+  color: #888;
+  padding: 25px 10px;
+  font-size: 13px;
+}
+
+@media (min-width: 650px) {
+  .dashboard-stats { grid-template-columns: repeat(4, 1fr); }
+  .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>🌿 Journal Time Out</h1>
+  <p>A little space for reading, learning and life.</p>
+  <div class="date-line" id="todayDate"></div>
+</header>
+
+<main>
+
+<!-- HOME -->
+<section id="home" class="page active">
+
+  <div class="welcome">
+    <h2>Welcome to your little corner 💚</h2>
+    <p id="greeting">A fresh page, a fresh start.</p>
+    <p class="subtitle">
+      Your space to keep track of the books you read,
+      the revision you complete and the special moments
+      you want to remember.
+    </p>
+  </div>
+
+  <h3 class="section-heading">✨ Your journal at a glance</h3>
+
+  <div class="dashboard-stats">
+    <div class="stat-card sage-card">
+      <span>📚 Books read</span>
+      <strong id="statBooks">0</strong>
+    </div>
+
+    <div class="stat-card pink-card">
+      <span>✏️ Revision hours</span>
+      <strong id="statRevision">0</strong>
+    </div>
+
+    <div class="stat-card lavender-card">
+      <span>🗓️ Diary entries</span>
+      <strong id="statDiary">0</strong>
+    </div>
+
+    <div class="stat-card cream-card">
+      <span>🌱 Habits tracked</span>
+      <strong id="statHabits">0</strong>
+    </div>
+  </div>
+
+  <h3 class="section-heading">🌷 Open your journal</h3>
+
+  <div class="tiles">
+    <button class="tile tile-sage" onclick="showPage('books')">
+      <span>📚</span>
+      Reading Bookshelf
+      <small>Your finished books</small>
+    </button>
+
+    <button class="tile tile-pink" onclick="showPage('monthlyBook')">
+      <span>🏆</span>
+      Book of the Month
+      <small>Your monthly favourites</small>
+    </button>
+
+    <button class="tile tile-lavender" onclick="showPage('revision')">
+      <span>✏️</span>
+      Revision Tracker
+      <small>Your study progress</small>
+    </button>
+
+    <button class="tile tile-cream" onclick="showPage('diary')">
+      <span>🗓️</span>
+      Monthly Diary
+      <small>Plans and special dates</small>
+    </button>
+
+    <button class="tile tile-blue" onclick="showPage('habits')">
+      <span>🌱</span>
+      Yearly Habit Tracker
+      <small>Little steps every day</small>
+    </button>
+
+    <button class="tile tile-peach" onclick="showPage('backup')">
+      <span>💾</span>
+      Backups
+      <small>Keep your journal safe</small>
+    </button>
+  </div>
+
+  <div class="quick-note">
+    🌸 <strong>A little reminder:</strong>
+    You don't have to do everything today.
+    Every little step counts.
+  </div>
+
+</section>
+
+<!-- BOOKS -->
+<section id="books" class="page">
+  <div class="page-top">
+    <button class="back" onclick="showPage('home')">← Home</button>
+    <span>📚 Reading corner</span>
+  </div>
+
+  <h2>My Reading Bookshelf</h2>
+  <p class="subtitle">Keep track of up to 50 finished books.</p>
+
+  <label>Book title</label>
+  <input id="bookTitle" placeholder="Enter book title">
+
+  <label>Author</label>
+  <input id="bookAuthor" placeholder="Enter author">
+
+  <label>Date finished</label>
+  <input id="bookDate" type="date">
+
+  <label>Rating out of 5</label>
+  <select id="bookRating">
+    <option value="5">⭐⭐⭐⭐⭐ 5</option>
+    <option value="4">⭐⭐⭐⭐ 4</option>
+    <option value="3">⭐⭐⭐ 3</option>
+    <option value="2">⭐⭐ 2</option>
+    <option value="1">⭐ 1</option>
+  </select>
+
+  <button class="action" onclick="addBook()">Add book</button>
+  <div id="bookList"></div>
+</section>
+
+<!-- BOOK OF THE MONTH -->
+<section id="monthlyBook" class="page">
+  <button class="back" onclick="showPage('home')">← Home</button>
+
+  <h2>🏆 Book of the Month</h2>
+  <p class="subtitle">Your highest-rated finished book for each month.</p>
+
+  <label>Choose year</label>
+  <select id="bookYear" onchange="renderWinners()"></select>
+
+  <div id="winnerList"></div>
+</section>
+
+<!-- REVISION -->
+<section id="revision" class="page">
+  <button class="back" onclick="showPage('home')">← Home</button>
+
+  <h2>✏️ Revision Tracker</h2>
+  <p class="subtitle">Every little bit of revision counts.</p>
+
+  <div id="revisionStats"></div>
+
+  <label>Subject</label>
+  <input id="revisionSubject" placeholder="e.g. Biology">
+
+  <label>Topic</label>
+  <input id="revisionTopic" placeholder="e.g. Photosynthesis">
+
+  <label>Date</label>
+  <input id="revisionDate" type="date">
+
+  <label>Minutes revised</label>
+  <input id="revisionMinutes" type="number" min="1" placeholder="25">
+
+  <label>Anxiety level (1–5)</label>
+  <select id="revisionAnxiety">
+    <option value="1">1 - Very low</option>
+    <option value="2">2 - Low</option>
+    <option value="3">3 - Medium</option>
+    <option value="4">4 - High</option>
+    <option value="5">5 - Very high</option>
+  </select>
+
+  <label>Hours of sleep</label>
+  <input id="revisionSleep" type="number" min="0" max="24"
+  step="0.5" placeholder="8">
+
+  <button class="action" onclick="addRevision()">Save revision session</button>
+
+  <div id="revisionList"></div>
+</section>
+
+<!-- DIARY -->
+<section id="diary" class="page">
+  <button class="back" onclick="showPage('home')">← Home</button>
+
+  <h2>🗓️ My Monthly Diary</h2>
+  <p class="subtitle">Birthdays, exams, special days and everyday plans.</p>
+
+  <label>Choose month to view</label>
+  <input id="diaryMonth" type="month" onchange="renderDiary()">
+
+  <label>Event date</label>
+  <input id="diaryDate" type="date">
+
+  <label>Event title</label>
+  <input id="diaryTitle" placeholder="e.g. Birthday or GCSE exam">
+
+  <label>Notes</label>
+  <textarea id="diaryNotes" placeholder="Add any details you want to remember..."></textarea>
+
+  <button class="action" onclick="addDiary()">Add to diary</button>
+
+  <div id="diaryList"></div>
+</section>
+
+<!-- HABITS -->
+<section id="habits" class="page">
+  <button class="back" onclick="showPage('home')">← Home</button>
+
+  <h2>🌱 My Yearly Habit Tracker</h2>
+  <p class="subtitle">Little steps throughout the year count too!</p>
+
+  <label>Choose year</label>
+  <select id="habitYear" onchange="renderHabits()"></select>
+
+  <label>Add a habit to track</label>
+  <input id="habitName" placeholder="e.g. Reading, journalling, revision">
+
+  <button class="action" onclick="addHabit()">Add habit</button>
+
+  <div id="habitTracker"></div>
+</section>
+
+<!-- BACKUPS -->
+<section id="backup" class="page">
+  <button class="back" onclick="showPage('home')">← Home</button>
+
+  <h2>💾 My Backups</h2>
+  <p class="subtitle">Keep a copy of your journal safe.</p>
+
+  <div class="card">
+    <h3>Download your journal</h3>
+    <p>Save your books, revision, diary, habits and monthly winners.</p>
+    <button class="action" onclick="downloadBackup()">Download backup</button>
+  </div>
+
+  <div class="card">
+    <h3>Restore your journal</h3>
+    <p>Choose a backup file to restore your saved information.</p>
+    <input id="backupFile" type="file" accept=".json,application/json">
+    <button class="action" onclick="restoreBackup()">Restore backup</button>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  Journal Time Out 🌿<br>
+  A little space for everything that matters.
+</footer>
+
+<script>
+
+// STORAGE
+function loadData(key) {
+  try {
+    const data = JSON.parse(localStorage.getItem(key));
+    return Array.isArray(data) ? data : [];
+  } catch (error) {
+    return [];
+  }
+}
+
+function saveData(key, data) {
+  localStorage.setItem(key, JSON.stringify(data));
+}
+
+function makeId() {
+  return Date.now().toString(36) +
+    Math.random().toString(36).slice(2);
+}
+
+// DATA - SAME STORAGE KEYS AS PREVIOUS VERSION
+let books = loadData('jto2Books');
+let revisions = loadData('jto2Revisions');
+let diary = loadData('jto2Diary');
+let habits = loadData('jto2Habits');
+let winners = loadData('jto2Winners');
+
+// HOMEPAGE
+function updateDashboard() {
+  document.getElementById('statBooks').textContent = books.length;
+
+  const totalMinutes = revisions.reduce(function(total, item) {
+    return total + Number(item.minutes || 0);
+  }, 0);
+
+  document.getElementById('statRevision').textContent =
+    (totalMinutes / 60).toFixed(1);
+
+  document.getElementById('statDiary').textContent = diary.length;
+  document.getElementById('statHabits').textContent = habits.length;
+}
+
+function updateWelcome() {
+  const now = new Date();
+
+  document.getElementById('todayDate').textContent =
+    now.toLocaleDateString('en-GB', {
+      weekday: 'long',
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric'
+    });
+
+  const hour = now.getHours();
+  let greeting = 'A fresh page, a fresh start.';
+
+  if (hour < 12) greeting = 'Good morning! ☀️';
+  else if (hour < 18) greeting = 'Good afternoon! 🌷';
+  else greeting = 'Good evening! 🌙';
+
+  document.getElementById('greeting').textContent = greeting;
+}
+
+// NAVIGATION
+function showPage(page) {
+  document.querySelectorAll('.page').forEach(function(section) {
+    section.classList.remove('active');
+  });
+
+  document.getElementById(page).classList.add('active');
+
+  if (page === 'home') updateDashboard();
+  if (page === 'books') renderBooks();
+  if (page === 'monthlyBook') renderWinners();
+  if (page === 'revision') renderRevisions();
+  if (page === 'diary') renderDiary();
+  if (page === 'habits') renderHabits();
+}
+
+// READING BOOKSHELF
+function addBook() {
+  const title = document.getElementById('bookTitle').value.trim();
+  const author = document.getElementById('bookAuthor').value.trim();
+  const date = document.getElementById('bookDate').value;
+  const rating = Number(document.getElementById('bookRating').value);
+
+  if (!title || !author || !date) {
+    alert('Please fill in the title, author and date.');
+    return;
+  }
+
+  if (books.length >= 50) {
+    alert('Your bookshelf limit is 50 books.');
+    return;
+  }
+
+  books.push({
+    id: makeId(),
+    title: title,
+    author: author,
+    date: date,
+    rating: rating
+  });
+
+  saveData('jto2Books', books);
+
+  document.getElementById('bookTitle').value = '';
+  document.getElementById('bookAuthor').value = '';
+  document.getElementById('bookDate').value = '';
+
+  renderBooks();
+  updateDashboard();
+}
+
+function renderBooks() {
+  const area = document.getElementById('bookList');
+  area.innerHTML = '';
+
+  if (books.length === 0) {
+    area.innerHTML = '<p class="empty">Your bookshelf is waiting for its first book!</p>';
+    return;
+  }
+
+  books.forEach(function(book) {
+    const card = document.createElement('div');
+    card.className = 'card';
+
+    const heading = document.createElement('h3');
+    heading.textContent = book.title;
+
+    const details = document.createElement('p');
+    details.textContent = 'By ' + book.author + ' | ' + book.date;
+
+    const rating = document.createElement('p');
+    rating.textContent = 'Rating: ' + '⭐'.repeat(book.rating);
+
+    const remove = document.createElement('button');
+    remove.className = 'danger';
+    remove.textContent = 'Remove book';
+
+    remove.onclick = function() {
+      if (!confirm('Remove this book?')) return;
+
+      books = books.filter(function(b) {
+        return b.id !== book.id;
+      });
+
+      saveData('jto2Books', books);
+      renderBooks();
+      renderWinners();
+      updateDashboard();
+    };
+
+    card.append(heading, details, rating, remove);
+    area.appendChild(card);
+  });
+}
+
+// BOOK OF THE MONTH
+function renderWinners() {
+  const area = document.getElementById('winnerList');
+  const year = Number(document.getElementById('bookYear').value);
+  area.innerHTML = '';
+
+  for (let month = 0; month < 12; month++) {
+    const monthName = new Date(year, month, 1)
+      .toLocaleString('en-GB', {month: 'long'});
+
+    const prefix = year + '-' + String(month + 1).padStart(2, '0');
+
+    const monthBooks = books.filter(function(book) {
+      return book.date && book.date.startsWith(prefix);
+    });
+
+    const card = document.createElement('div');
+    card.className = 'month-card';
+
+    const heading = document.createElement('h3');
+    heading.textContent = monthName;
+    card.appendChild(heading);
+
+    if (monthBooks.length === 0) {
+      const empty = document.createElement('p');
+      empty.className = 'empty';
+      empty.textContent = 'No finished books this month yet.';
+      card.appendChild(empty);
+    } else {
+      const highest = Math.max.apply(null,
+        monthBooks.map(function(b) { return Number(b.rating); }));
+
+      const topBooks = monthBooks.filter(function(b) {
+        return Number(b.rating) === highest;
+      });
+
+      const select = document.createElement('select');
+
+      topBooks.forEach(function(book) {
+        const option = document.createElement('option');
+        option.value = book.id;
+        option.textContent = book.title + ' - ' +
+          '⭐'.repeat(book.rating);
+        select.appendChild(option);
+      });
+
+      const winner = winners.find(function(w) {
+        return w.year === year && w.month === month;
+      });
+
+      if (winner && topBooks.some(function(b) {
+        return b.id === winner.bookId;
+      })) {
+        select.value = winner.bookId;
+      }
+
+      select.onchange = function() {
+        const existing = winners.find(function(w) {
+          return w.year === year && w.month === month;
+        });
+
+        if (existing) existing.bookId = select.value;
+        else winners.push({
+          year: year,
+          month: month,
+          bookId: select.value
+        });
+
+        saveData('jto2Winners', winners);
+      };
+
+      const caption = document.createElement('p');
+      caption.textContent = topBooks.length > 1
+        ? 'Tie! Choose your favourite.'
+        : 'Your highest-rated book this month.';
+
+      card.append(caption, select);
+    }
+
+    area.appendChild(card);
+  }
+}
+
+// REVISION TRACKER
+function addRevision() {
+  const subject = document.getElementById('revisionSubject').value.trim();
+  const topic = document.getElementById('revisionTopic').value.trim();
+  const date = document.getElementById('revisionDate').value;
+  const minutes = Number(document.getElementById('revisionMinutes').value);
+  const anxiety = Number(document.getElementById('revisionAnxiety').value);
+  const sleep = document.getElementById('revisionSleep').value;
+
+  if (!subject || !topic || !date || minutes <= 0 || sleep === '') {
+    alert('Please complete all the revision details.');
+    return;
+  }
+
+  if (Number(sleep) < 0 || Number(sleep) > 24) {
+    alert('Please enter sleep between 0 and 24 hours.');
+    return;
+  }
+
+  revisions.push({
+    id: makeId(),
+    subject: subject,
+    topic: topic,
+    date: date,
+    minutes: minutes,
+    anxiety: anxiety,
+    sleep: Number(sleep)
+  });
+
+  saveData('jto2Revisions', revisions);
+
+  document.getElementById('revisionSubject').value = '';
+  document.getElementById('revisionTopic').value = '';
+  document.getElementById('revisionMinutes').value = '';
+  document.getElementById('revisionSleep').value = '';
+
+  renderRevisions();
+  updateDashboard();
+}
+
+function renderRevisions() {
+  const area = document.getElementById('revisionList');
+  const stats = document.getElementById('revisionStats');
+
+  area.innerHTML = '';
+  stats.innerHTML = '';
+
+  const total = revisions.reduce(function(sum, r) {
+    return sum + Number(r.minutes || 0);
+  }, 0);
+
+  const stat = document.createElement('div');
+  stat.className = 'stat';
+  stat.textContent = 'Total revision: ' + total +
+    ' minutes (' + (total / 60).toFixed(1) + ' hours)';
+
+  stats.appendChild(stat);
+
+  if (revisions.length === 0) {
+    area.innerHTML = '<p class="empty">Your revision sessions will appear here.</p>';
+    return;
+  }
+
+  revisions.slice().reverse().forEach(function(r) {
+    const card = document.createElement('div');
+    card.className = 'card';
+
+    const heading = document.createElement('h3');
+    heading.textContent = r.subject + ' - ' + r.topic;
+
+    const details = document.createElement('p');
+    details.textContent = r.date + ' | ' + r.minutes + ' minutes';
+
+    const wellbeing = document.createElement('p');
+    wellbeing.textContent = 'Anxiety: ' + r.anxiety +
+      '/5 | Sleep: ' + r.sleep + ' hours';
+
+    const remove = document.createElement('button');
+    remove.className = 'danger';
+    remove.textContent = 'Remove session';
+
+    remove.onclick = function() {
+      if (!confirm('Remove this revision session?')) return;
+
+      revisions = revisions.filter(function(item) {
+        return item.id !== r.id;
+      });
+
+      saveData('jto2Revisions', revisions);
+      renderRevisions();
+      updateDashboard();
+    };
+
+    card.append(heading, details, wellbeing, remove);
+    area.appendChild(card);
+  });
+}
+
+// MONTHLY DIARY
+function addDiary() {
+  const date = document.getElementById('diaryDate').value;
+  const title = document.getElementById('diaryTitle').value.trim();
+  const notes = document.getElementById('diaryNotes').value.trim();
+
+  if (!date || !title) {
+    alert('Please add an event date and title.');
+    return;
+  }
+
+  diary.push({
+    id: makeId(),
+    date: date,
+    title: title,
+    notes: notes
+  });
+
+  saveData('jto2Diary', diary);
+
+  document.getElementById('diaryTitle').value = '';
+  document.getElementById('diaryNotes').value = '';
+
+  renderDiary();
+  updateDashboard();
+}
+
+function renderDiary() {
+  const area = document.getElementById('diaryList');
+  const month = document.getElementById('diaryMonth').value;
+  area.innerHTML = '';
+
+  const entries = diary.filter(function(entry) {
+    return !month || entry.date.startsWith(month);
+  }).sort(function(a, b) {
+    return a.date.localeCompare(b.date);
+  });
+
+  if (entries.length === 0) {
+    area.innerHTML = '<p class="empty">No diary entries for this month yet.</p>';
+    return;
+  }
+
+  entries.forEach(function(entry) {
+    const card = document.createElement('div');
+    card.className = 'card';
+
+    const heading = document.createElement('h3');
+    heading.textContent = entry.title;
+
+    const date = document.createElement('p');
+    date.textContent = entry.date;
+
+    const notes = document.createElement('p');
+    notes.textContent = entry.notes || 'No extra notes.';
+
+    const remove = document.createElement('button');
+    remove.className = 'danger';
+    remove.textContent = 'Remove entry';
+
+    remove.onclick = function() {
+      if (!confirm('Remove this diary entry?')) return;
+
+      diary = diary.filter(function(item) {
+        return item.id !== entry.id;
+      });
+
+      saveData('jto2Diary', diary);
+      renderDiary();
+      updateDashboard();
+    };
+
+    card.append(heading, date, notes, remove);
+    area.appendChild(card);
+  });
+}
+
+// YEARLY HABIT TRACKER
+function addHabit() {
+  const name = document.getElementById('habitName').value.trim();
+
+  if (!name) {
+    alert('Please enter a habit name.');
+    return;
+  }
+
+  habits.push({
+    id: makeId(),
+    name: name,
+    checks: {}
+  });
+
+  saveData('jto2Habits', habits);
+  document.getElementById('habitName').value = '';
+
+  renderHabits();
+  updateDashboard();
+}
+
+function toggleHabit(id, date, checked) {
+  const habit = habits.find(function(h) {
+    return h.id === id;
+  });
+
+  if (!habit) return;
+
+  if (checked) habit.checks[date] = true;
+  else delete habit.checks[date];
+
+  saveData('jto2Habits', habits);
+  renderHabits();
+}
+
+function renderHabits() {
+  const area = document.getElementById('habitTracker');
+  const year = Number(document.getElementById('habitYear').value) ||
+    new Date().getFullYear();
+
+  area.innerHTML = '';
+
+  if (habits.length === 0) {
+    area.innerHTML = '<p class="empty">Your habits will appear here once you add them.</p>';
+    return;
+  }
+
+  habits.forEach(function(habit) {
+    if (!habit.checks) habit.checks = {};
+
+    const card = document.createElement('div');
+    card.className = 'month-card';
+
+    const heading = document.createElement('h3');
+    heading.textContent = habit.name;
+    card.appendChild(heading);
+
+    let completed = 0;
+
+    for (let month = 0; month < 12; month++) {
+      const monthName = new Date(year, month, 1)
+        .toLocaleString('en-GB', {month: 'long'});
+
+      const monthCard = document.createElement('div');
+      monthCard.className = 'habit-month';
+
+      const monthHeading = document.createElement('h4');
+      monthHeading.textContent = monthName;
+      monthCard.appendChild(monthHeading);
+
+      const days = new Date(year, month + 1, 0).getDate();
+      const grid = document.createElement('div');
+      grid.className = 'habit-grid';
+
+      for (let day = 1; day <= days; day++) {
+        const date = year + '-' +
+          String(month + 1).padStart(2, '0') + '-' +
+          String(day).padStart(2, '0');
+
+        const label = document.createElement('label');
+        label.className = 'habit-day';
+
+        const checkbox = document.createElement('input');
+        checkbox.type = 'checkbox';
+        checkbox.checked = !!habit.checks[date];
+
+        if (checkbox.checked) completed++;
+
+        checkbox.onchange = function() {
+          toggleHabit(habit.id, date, checkbox.checked);
+        };
+
+        label.appendChild(checkbox);
+        label.appendChild(document.createTextNode(day));
+        grid.appendChild(label);
+      }
+
+      monthCard.appendChild(grid);
+      card.appendChild(monthCard);
+    }
+
+    const total = document.createElement('p');
+    total.className = 'small';
+    total.textContent = completed + ' days completed in ' + year;
+    card.appendChild(total);
+
+    const remove = document.createElement('button');
+    remove.className = 'danger';
+    remove.textContent = 'Remove habit';
+
+    remove.onclick = function() {
+      if (!confirm('Remove this habit and its recorded ticks?')) return;
+
+      habits = habits.filter(function(h) {
+        return h.id !== habit.id;
+      });
+
+      saveData('jto2Habits', habits);
+      renderHabits();
+      updateDashboard();
+    };
+
+    card.appendChild(remove);
+    area.appendChild(card);
+  });
+}
+
+// YEAR SELECTORS
+function setupYears() {
+  const currentYear = new Date().getFullYear();
+
+  ['habitYear', 'bookYear'].forEach(function(id) {
+    const select = document.getElementById(id);
+
+    for (let year = currentYear - 1; year <= currentYear + 3; year++) {
+      const option = document.createElement('option');
+      option.value = year;
+      option.textContent = year;
+
+      if (year === currentYear) option.selected = true;
+
+      select.appendChild(option);
+    }
+  });
+}
+
+// BACKUPS
+function downloadBackup() {
+  const data = {
+    books: books,
+    revisions: revisions,
+    diary: diary,
+    habits: habits,
+    winners: winners
+  };
+
+  const blob = new Blob([JSON.stringify(data, null, 2)], {
+    type: 'application/json'
+  });
+
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+
+  link.href = url;
+  link.download = 'Journal-Time-Out-Backup.json';
+  link.click();
+
+  setTimeout(function() {
+    URL.revokeObjectURL(url);
+  }, 1000);
+}
+
+function restoreBackup() {
+  const file = document.getElementById('backupFile').files[0];
+
+  if (!file) {
+    alert('Please choose a backup file first.');
+    return;
+  }
+
+  const reader = new FileReader();
+
+  reader.onload = function(event) {
+    try {
+      const data = JSON.parse(event.target.result);
+
+      if (!data || typeof data !== 'object' || Array.isArray(data)) {
+        throw new Error('Invalid backup');
+      }
+
+      const keys = ['books', 'revisions', 'diary', 'habits', 'winners'];
+
+      keys.forEach(function(key) {
+        if (data[key] !== undefined && !Array.isArray(data[key])) {
+          throw new Error('Invalid backup');
+        }
+      });
+
+      if (!confirm('Restore this backup? It will replace your current journal data.')) {
+        return;
+      }
+
+      books = data.books || [];
+      revisions = data.revisions || [];
+      diary = data.diary || [];
+      habits = data.habits || [];
+      winners = data.winners || [];
+
+      saveData('jto2Books', books);
+      saveData('jto2Revisions', revisions);
+      saveData('jto2Diary', diary);
+      saveData('jto2Habits', habits);
+      saveData('jto2Winners', winners);
+
+      updateDashboard();
+      alert('Your journal backup has been restored!');
+
+      document.getElementById('backupFile').value = '';
+
+    } catch (error) {
+      alert('That file could not be restored. Please check it is a Journal Time Out backup.');
+    }
+  };
+
+  reader.readAsText(file);
+}
+
+// START WEBSITE
+setupYears();
+updateWelcome();
+updateDashboard();
+
+const today = new Date().toISOString().slice(0, 10);
+
+document.getElementById('diaryMonth').value =
+  today.slice(0, 7);
+
+document.getElementById('diaryDate').value = today;
+document.getElementById('bookDate').value = today;
+document.getElementById('revisionDate').value = today;
+
+</script>
+</body>
+</html>
